@@ -206,7 +206,7 @@ tr:last-child td{border-bottom:none;}
 </main>
 
 <script>
-const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbz8NVGGgZAxw9zpH2hOJra6BSP1ifKUw-R16CJky0-h4tLVDHUa_5Wg61IVrxgGu3C1eA/exec';
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzlz9dNM3ZBc1g9DMvf9IOfg-7JHuGurewvB1aywkUvY2knyYKnFhXl1YFD1qfwKTumbA/exec';
 
 const RECETA = [
   {id:'contenido',nombre:'Contenido',peso:.50,icon:'📝',color:'#5CB87A',bg:'rgba(92,184,122,0.13)',
@@ -348,7 +348,6 @@ function schedSave(cl,sid){
 }
 
 async function autoSave(cl,sid){
-  if(!SHEETS_URL||SHEETS_URL==='TU_URL_APPS_SCRIPT_AQUI'){setSync('err','sin URL');return;}
   if(!userActivo){setSync('err','elige usuario');return;}
   setSync('spin','guardando...');
   try{
@@ -359,11 +358,6 @@ async function autoSave(cl,sid){
 }
 
 async function cargarSheets(){
-  if(!SHEETS_URL||SHEETS_URL==='TU_URL_APPS_SCRIPT_AQUI'){
-    finLoad('Configura SHEETS_URL');setSync('err','sin URL');
-    clientes=['Smart Packaging','Feroz','Malmo'];semana='Semana —';
-    usuarios=['Daniel J','Jose C'];initEstado();renderAll();return;
-  }
   load(20,'conectando...');
   try{
     load(50,'cargando datos...');
@@ -405,7 +399,6 @@ async function guardarHistorial(){
   const snap={semana,fecha:new Date().toLocaleDateString('es-CO'),usuario:userActivo,
     total:calcTotal(cl),modulos:RECETA.map(m=>({id:m.id,nombre:m.nombre,pct:calcMod(cl,m.id)}))};
   historial[cl].unshift(snap);
-  if(!SHEETS_URL||SHEETS_URL==='TU_URL_APPS_SCRIPT_AQUI'){doFlash();return;}
   setSync('spin','guardando...');
   try{
     await fetch(SHEETS_URL,{method:'POST',body:JSON.stringify({action:'guardar_historial',cliente:cl,snap})});
